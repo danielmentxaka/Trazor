@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El caso de Arreche</title>
+<meta name="claude:search" content="Página personalizada de una propuesta comercial de Trazor para un taller de mecanizado. Muestra las horas que dedica hoy a presupuestar, una calculadora con controles deslizantes, los beneficios y la inversión. Diseño azul marino y turquesa, con el logo de la empresa.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f8fa,#081a2c);--ink:light-dark(#202020,#eef4f7);--soft:light-dark(#2f3a44,#d3e0e8);--panel:light-dark(#ffffff,#0e2438);--line:light-dark(#c3d0d9,#2f5573);--blue:#0A2540;--ice:#e8f4f6;--acc:#1BB0CE;--acc2:light-dark(#005c5c,#6fdcef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Anek Latin',Arial,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:var(--ice);display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);font-size:14px}
+nav a{color:#ffffff;text-decoration:none;font-weight:600;padding:6px 0}
+nav b{font-family:'Anek Latin';margin-right:auto}
+.hero{background-color:var(--blue);color:#f5f8fa;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(42deg,#0A2540 0%,#0A2540 55%,#0b4a5c 100%);background-size:32px 32px,32px 32px,auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.logo{display:inline-block;background:#ffffff;border-radius:10px;padding:12px 18px;margin-bottom:20px}.logo img{display:block;height:72px;width:auto}
+.kicker{font-size:15px;color:#a6e8f5;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5.2vw,64px);margin-bottom:18px}
+.hero p{color:#ffffff;font-size:18px}
+.big{font-family:'Anek Latin';font-weight:700;font-size:clamp(72px,11vw,148px);line-height:.9;color:var(--acc);white-space:nowrap}
+.bigl{font-size:18px;color:#ffffff;margin-top:10px}
+.sheet{border:1.5px solid rgba(255,255,255,.35);border-radius:6px;padding:28px}
+.cajetin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid rgba(255,255,255,.5);margin-top:24px;font-size:15px}
+.cajetin div{padding:10px 10px 0 0}.cajetin span{display:block;color:#a6e8f5}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.card p{color:var(--soft);margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;margin-top:28px;align-items:start}
+.ctl{display:grid;gap:22px}
+label{display:block;font-weight:600;font-size:15px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.row output{font-family:'Anek Latin';font-size:20px;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px}
+.bar{margin:10px 0 22px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:16px;font-weight:600;color:var(--soft)}
+.bar .lbl b{color:var(--ink);font-family:'Anek Latin';font-size:20px;white-space:nowrap}
+.track{height:34px;background:light-dark(#e6edf1,#16324a);border-radius:6px;overflow:hidden;margin-top:6px}
+.fill{height:100%;border-radius:6px;transition:width .6s ease}
+.f1{background:var(--blue)}:root[data-theme=dark] .f1{background:#6f8aa0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .f1{background:#6f8aa0}}
+.f2{background:linear-gradient(90deg,#008080,#1BB0CE)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:20px}
+.kpi b{display:block;font-family:'Anek Latin';font-size:clamp(30px,4vw,44px);line-height:1.05;white-space:nowrap}
+.kpi span{font-size:15px;color:var(--soft)}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.ben .card{animation:rise .6s ease both}
+.tag{display:inline-block;font-size:14px;color:var(--acc2);font-weight:600;margin-bottom:8px}
+.inv{background:var(--ice);color:#0A2540}
+:root[data-theme=dark] .inv{background:#0e2438;color:#eef4f7}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .inv{background:#0e2438;color:#eef4f7}}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:16px}
+td{padding:12px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap;font-family:'Anek Latin';font-size:20px}
+tr.tot td{font-weight:700;border-bottom:2px solid currentColor}
+.roi{font-family:'Anek Latin';font-size:clamp(28px,3.4vw,40px);margin-top:24px;color:var(--acc2)}
+.cta{background:linear-gradient(42deg,#0A2540 0%,#0A2540 50%,#0b4a5c 100%);color:#f5f8fa}
+.cta p{color:#ffffff}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:860px){.hero .wrap,.calc{grid-template-columns:minmax(0,1fr)}.ben{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2,.kpis{grid-template-columns:minmax(0,1fr)}nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><b>Trazor × Arreche</b><a href="#hoy">Hoy</a><a href="#numeros">Vuestros números</a><a href="#ganancias">Qué ganáis</a><a href="#inversion">Inversión</a></nav>
+
+<header class="band hero" id="hoy"><div class="wrap">
+<div>
+<div class="logo"><img src="data:image/png;base64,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" alt="Arreche"></div>
+<div class="kicker">El caso de Arreche · Tolosa (Gipuzkoa)</div>
+<h1>Cada presupuesto os cuesta un día de trabajo</h1>
+<p>Esta página está hecha solo para Arreche, con lo que hemos hablado: hacéis unos 300 presupuestos al año y cada uno se lleva alrededor de un día de trabajo de un técnico. Sumado a lo largo del año, es muchísimo tiempo.</p>
+</div>
+<div class="sheet">
+<div class="big" id="hHero">0 h</div>
+<div class="bigl">al año calculando presupuestos: el equivalente a <b id="sHero">0</b> técnicos dedicados solo a eso a jornada completa</div>
+<div class="cajetin"><div><span>Presupuestos</span>300 al año</div><div><span>Hoy</span>8 h cada uno</div><div><span>Propuesta</span>4 meses para probarlo</div></div>
+</div>
+</div></header>
+
+
+<section class="band" id="numeros" style="background:var(--panel)"><div class="wrap">
+<h2>Vuestros números, ajustables</h2>
+<p>Mueve los valores hasta que se parezcan a la realidad de Arreche. El cálculo se actualiza al instante.</p>
+<div class="calc">
+<div class="ctl"><div><div class="row"><label for="hd">Presupuestos al año</label><output id="o_hd"></output></div><input id="hd" type="range" min="50" max="800" step="10" value="300"></div><div><div class="row"><label for="min">Horas por presupuesto hoy</label><output id="o_min"></output></div><input id="min" type="range" min="0.5" max="16" step="0.5" value="8"></div><div><div class="row"><label for="tz">Minutos por presupuesto con Trazor</label><output id="o_tz"></output></div><input id="tz" type="range" min="2" max="15" step="1" value="3"></div><div><div class="row"><label for="eur">Coste de la hora</label><output id="o_eur"></output></div><input id="eur" type="range" min="25" max="90" step="1" value="43"></div></div>
+<div class="res" aria-live="polite">
+<div class="bar"><div class="lbl">Hoy<b id="hA"></b></div><div class="track"><div class="fill f1" id="bA"></div></div></div>
+<div class="bar"><div class="lbl">Con Trazor<b id="hT"></b></div><div class="track"><div class="fill f2" id="bT"></div></div></div>
+<div class="kpis">
+<div class="kpi"><b id="kH"></b><span>horas que recuperáis cada año</span></div>
+<div class="kpi"><b id="kE"></b><span>valor de esas horas al año</span></div>
+<div class="kpi"><b id="k3H"></b><span>horas recuperadas en los 4 meses</span></div>
+<div class="kpi"><b id="k3E"></b><span>valor de esas horas en 4 meses</span></div>
+</div>
+<p class="note">Los 300 presupuestos al año, las 8 h por presupuesto y los 43 €/h del técnico son datos vuestros. Con Trazor, unos 3 minutos por presupuesto; los 4 meses son un tercio del año. Ajústalo con tu criterio.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="ganancias"><div class="wrap">
+<h2>Qué gana Arreche</h2>
+<div class="ben"><div class="card"><span class="tag">Delegar</span><h3>Presupuestar deja de depender de una sola persona</h3><p>Para las piezas ya configuradas, puede preparar el presupuesto un perfil administrativo o de oficina técnica, sin conocimientos de mecanizado.</p></div><div class="card"><span class="tag">Tiempo</span><h3>Menos horas al día delante de los planos</h3><p>El cálculo pasa de horas a minutos. Ese tiempo vuelve al taller y a los clientes.</p></div><div class="card"><span class="tag">ERP</span><h3>Conexión con vuestro ERP</h3><p>Integrar Trazor con el ERP evita volver a teclear los datos de cada presupuesto.</p></div><div class="card"><span class="tag">Precio</span><h3>Ni te quedas corto, ni te pasas</h3><p>Tiempos calculados pieza a pieza: presupuestos más ajustados, sin colchones por miedo a equivocarte.</p></div><div class="card"><span class="tag">Datos</span><h3>Datos en lugar de estimaciones</h3><p>Cada presupuesto justificado en material, operaciones y tiempos. También puedes comparar el coste entre máquinas.</p></div><div class="card"><span class="tag">Ventas</span><h3>Contestar el mismo día, no al día siguiente</h3><p>Con 300 peticiones al año, responder en minutos en lugar de en un día marca la diferencia frente a otros talleres de decoletaje.</p></div><div class="card"><span class="tag">Compatible</span><h3>Trabaja con vuestros PDF</h3><p>Trazor parte directamente del PDF del plano, sin cambiar vuestra forma de archivar.</p></div><div class="card"><span class="tag">Implantación</span><h3>Calibrado con vuestras piezas</h3><p>Ajustamos Trazor a vuestras máquinas y a vuestra forma de trabajar, con un margen de error garantizado del 10%. Incluye una auditoría de dónde más os puede ayudar la IA.</p></div><div class="card"><span class="tag">Seguridad</span><h3>ENS categoría ALTA</h3><p>Vuestros planos y los de vuestros clientes, protegidos al nivel más exigente del Esquema Nacional de Seguridad.</p></div></div>
+</div></section>
+
+<section class="band inv" id="inversion"><div class="wrap">
+<h2>La inversión para Arreche</h2>
+<p>Una propuesta para empezar: 4 meses de Trazor para comprobarlo con vuestras piezas, en un único pago al aceptar el proyecto.</p>
+<table>
+<tr><td>Trazor, 4 mensualidades de 449 €</td><td>1.796 €</td></tr>
+<tr><td>Implantación y calibración, pago único</td><td>1.000 €</td></tr>
+<tr class="tot"><td>Total 4 meses (IVA no incluido)</td><td>2.796 €</td></tr>
+</table>
+<div class="roi" id="roi"></div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+<h2>Miradlo con vuestros socios, con vuestros números</h2>
+<p>Daniel Mentxaka · ZITU · +34 943 215 270 · dmentxaka@zitu.net</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const L='es-ES';
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+const ins=['hd','min','tz','eur'].map($);
+function calc(){
+  const [h,m,t,e]=ins.map(i=>+i.value);
+  const hA=h*m,hT=h*t/60,hS=hA-hT,eS=hS*e,h3=hS/3,e3=eS/3,INV=2796;
+  $('o_hd').textContent=fmt(h);$('o_min').textContent=m.toLocaleString(L,{maximumFractionDigits:1})+' h';$('o_tz').textContent=t+' min';$('o_eur').textContent=e+' €/h';
+  $('hA').textContent=fmt(hA)+' h/año';$('hT').textContent=fmt(hT)+' h/año';
+  $('bA').style.width='100%';$('bT').style.width=Math.max(2,hT/hA*100)+'%';
+  $('kH').textContent=fmt(hS)+' h';$('kE').textContent=fmt(eS)+' €';$('k3H').textContent=fmt(h3)+' h';$('k3E').textContent=fmt(e3)+' €';
+  $('hHero').textContent=fmt(hA)+' h';$('sHero').textContent=(hA/1760).toLocaleString(L,{maximumFractionDigits:1});
+  const mm=INV/eS*12;
+  $('roi').textContent=e3>=INV?'Con estos valores, los 4 meses se pagan solos: recuperáis '+fmt(e3)+' € en horas frente a '+fmt(INV)+' €.':'Con estos valores, la inversión de los 4 meses se cubre en unos '+mm.toLocaleString(L,{maximumFractionDigits:1})+' meses de uso, y a partir de ahí cada hora es ganancia: '+fmt(eS)+' € al año.';
+}
+ins.forEach(i=>i.addEventListener('input',calc));
+calc();
+}
+</script>
+</body>
+</html>
